@@ -33,7 +33,7 @@ export function Hero({ eyebrow, title, body, cta, shopHref, alt }: Props) {
           height={1250}
           priority
           sizes="(min-width: 768px) 45vw, 90vw"
-          className={`cutout absolute inset-x-0 top-[6%] mx-auto h-[62%] w-auto object-contain transition-opacity duration-700 md:left-auto md:right-[8%] md:top-[8%] md:mx-0 md:h-[84%] ${ready ? 'opacity-0' : ''}`}
+          className={`cutout absolute inset-x-0 top-[6%] mx-auto h-[62%] w-auto object-contain transition-opacity duration-300 md:left-auto md:right-[8%] md:top-[8%] md:mx-0 md:h-[84%] ${ready ? 'opacity-0' : ''}`}
         />
         {use3d && <HeroScene onReady={markReady} />}
         <div className="relative z-10 flex max-w-2xl flex-col gap-5 px-5 pb-12 md:px-10 md:pb-20">

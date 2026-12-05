@@ -10,11 +10,31 @@ const ASPECT = 0.8; // cutouts are 4:5
 /** 0 at the top of the page, 1 once the hero has scrolled through. */
 const scrollProgress = () => Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
 
-function Cutout({ map, height, position, dim = 1 }: { map: THREE.Texture; height: number; position: [number, number, number]; dim?: number }) {
+/**
+ * A cutout rendered as relief: a fine grid pushed toward the viewer by the piece's depth map
+ * (see scripts/make-depth.mjs), so it has real volume and catches the light as it turns.
+ */
+function Relief({ map, depthMap, height, depth, position, dim = 1 }: { map: THREE.Texture; depthMap: THREE.Texture; height: number; depth: number; position: [number, number, number]; dim?: number }) {
+  const geometry = useMemo(() => {
+    const img = depthMap.image as HTMLImageElement;
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(img, 0, 0);
+    const px = ctx.getImageData(0, 0, img.width, img.height).data;
+    // One vertex per depth pixel, in the same row order as the image.
+    const geo = new THREE.PlaneGeometry(height * ASPECT, height, img.width - 1, img.height - 1);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, (px[i * 4] / 255) * depth);
+    geo.computeVertexNormals();
+    return geo;
+  }, [depthMap, height, depth]);
+
   return (
-    <mesh position={position}>
-      <planeGeometry args={[height * ASPECT, height]} />
-      <meshBasicMaterial map={map} transparent depthWrite={false} color={new THREE.Color(dim, dim, dim)} />
+    <mesh geometry={geometry} position={position}>
+      {/* alphaToCoverage keeps the cutout edge soft while still writing depth, so near petals hide far ones. */}
+      <meshStandardMaterial map={map} color={new THREE.Color(dim, dim, dim)} roughness={0.85} metalness={0} alphaTest={0.4} alphaToCoverage />
     </mesh>
   );
 }
@@ -79,7 +99,12 @@ function Dust() {
 }
 
 function Stage({ onReady }: { onReady: () => void }) {
-  const maps = useLoader(THREE.TextureLoader, ['/products/blush-pedestal-1.webp', '/products/phalaenopsis-garden.webp']);
+  const [bouquet, orchid, bouquetDepth, orchidDepth] = useLoader(THREE.TextureLoader, [
+    '/products/blush-pedestal-1.webp',
+    '/products/phalaenopsis-garden.webp',
+    '/products/depth/blush-pedestal-1.png',
+    '/products/depth/phalaenopsis-garden.png',
+  ]);
   const glow = useMemo(() => {
     const c = document.createElement('canvas');
     c.width = c.height = 256;
@@ -92,28 +117,32 @@ function Stage({ onReady }: { onReady: () => void }) {
     return new THREE.CanvasTexture(c);
   }, []);
   const main = useRef<THREE.Group>(null);
+  const back = useRef<THREE.Group>(null);
   const rig = useRef<THREE.Group>(null);
   const glowMat = useRef<THREE.MeshBasicMaterial>(null);
   const time = useRef(0);
 
   useEffect(() => {
-    maps.forEach((m) => {
+    [bouquet, orchid].forEach((m) => {
       m.colorSpace = THREE.SRGBColorSpace;
       m.needsUpdate = true;
     });
     onReady();
-  }, [maps, onReady]);
+  }, [bouquet, orchid, onReady]);
 
   useFrame((state, delta) => {
     time.current += delta;
     const p = scrollProgress();
     // The bouquet turns and opens toward the viewer as the page scrolls.
-    main.current!.rotation.y = THREE.MathUtils.lerp(-0.4, 0.4, p) + Math.sin(time.current * 0.3) * 0.04;
-    main.current!.scale.setScalar(0.94 + p * 0.2);
-    main.current!.position.y = Math.sin(time.current * 0.6) * 0.05;
+    // The slow sway keeps the volume readable even when nobody scrolls.
+    main.current!.rotation.y = THREE.MathUtils.lerp(-0.34, 0.34, p) + Math.sin(time.current * 0.5) * 0.13;
+    main.current!.rotation.x = Math.sin(time.current * 0.37) * 0.04;
+    back.current!.rotation.y = -0.3 + Math.sin(time.current * 0.4 + 1) * 0.12;
+    main.current!.scale.setScalar(0.94 + p * 0.1);
+    main.current!.position.y = -0.15 + Math.sin(time.current * 0.6) * 0.05;
     rig.current!.rotation.y += (state.pointer.x * 0.07 - rig.current!.rotation.y) * 0.05;
     rig.current!.rotation.x += (-state.pointer.y * 0.04 - rig.current!.rotation.x) * 0.05;
-    state.camera.position.z = 7 - p * 1.1;
+    state.camera.position.z = 7 - p * 0.6;
     glowMat.current!.opacity = 0.22 + p * 0.3;
   });
 
@@ -123,11 +152,15 @@ function Stage({ onReady }: { onReady: () => void }) {
         <planeGeometry args={[9, 9]} />
         <meshBasicMaterial ref={glowMat} map={glow} transparent blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
+      <ambientLight intensity={1.9} />
+      <directionalLight position={[-3, 4, 6]} intensity={1.7} color="#fff1dc" />
       {/* Kept to the right so nothing sits behind the headline. */}
-      <Cutout map={maps[1]} height={2.9} position={[4.7, -0.7, -2]} dim={0.4} />
+      <group ref={back} position={[4.7, -0.7, -2]}>
+        <Relief map={orchid} depthMap={orchidDepth} height={2.9} depth={0.45} position={[0, 0, 0]} dim={0.45} />
+      </group>
       <Dust />
       <group ref={main} position={[1.9, 0, 0]}>
-        <Cutout map={maps[0]} height={4} position={[0, 0, 0]} />
+        <Relief map={bouquet} depthMap={bouquetDepth} height={4} depth={0.8} position={[0, 0, -0.4]} />
       </group>
       <Petals />
     </group>
@@ -147,7 +180,7 @@ export default function HeroScene({ onReady }: { onReady: () => void }) {
 
   return (
     <div ref={wrap} className="absolute inset-0" aria-hidden="true">
-      <Canvas dpr={[1, 1.5]} camera={{ fov: 32, position: [0, 0, 7] }} gl={{ alpha: true, powerPreference: 'high-performance' }} frameloop={visible ? 'always' : 'never'}>
+      <Canvas flat dpr={[1, 1.5]} camera={{ fov: 32, position: [0, 0, 7] }} gl={{ alpha: true, powerPreference: 'high-performance' }} frameloop={visible ? 'always' : 'never'}>
         <Suspense fallback={null}>
           <Stage onReady={onReady} />
         </Suspense>
