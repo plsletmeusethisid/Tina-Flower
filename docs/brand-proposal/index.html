@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tina Flower Brand Proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Layout idea: a narrow label rail on the left, content on the right; hairline gold rules, no boxes unless they hold a sample. Single dark theme by choice. */
+:root{
+  color-scheme:dark;
+  --onyx:#0C0B0A; --charcoal:#171513; --smoke:#2B2723;
+  --gold:#C4AD82; --gold-pale:#E4D6B6;
+  --ivory:#F1ECE3; --stone:#978F83;
+  --mist:#ECE9E3; --graphite:#2A2826;
+  --display:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --display-kr:"Noto Serif KR","Cormorant Garamond",serif;
+  --body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--onyx)}
+body{margin:0;background:var(--onyx);color:var(--ivory);font:400 16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:56px 24px 96px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--display);font-weight:300;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:.01em}
+h3{font-size:22px;font-weight:400}
+p{margin:0;max-width:65ch}
+.muted{color:var(--stone)}
+.gold{color:var(--gold)}
+.label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px 40px;border-top:1px solid var(--smoke);padding-top:28px}
+section>.body{display:flex;flex-direction:column;gap:28px;min-width:0}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.panel{background:var(--charcoal);border:1px solid var(--smoke);padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.note{font-size:14px;color:var(--stone)}
+.guess{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--onyx);background:var(--gold);padding:1px 7px;border-radius:2px;vertical-align:middle}
+/* wordmarks */
+.mark{min-height:190px;align-items:center;justify-content:center;text-align:center}
+.wm-a{font:300 30px/1 var(--display);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase}
+.wm-a+i{display:block;width:36px;height:1px;background:var(--gold);margin:16px auto 12px}
+.wm-kr{font:300 13px/1 var(--display-kr);letter-spacing:.5em;margin-right:-.5em;color:var(--gold)}
+.wm-b{font:italic 300 46px/1 var(--display);letter-spacing:.01em}
+.wm-b em{color:var(--gold);font-style:italic}
+.wm-c{display:flex;align-items:center;gap:18px}
+.wm-c span{width:62px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:300 30px/1 var(--display);color:var(--gold)}
+.wm-c b{font:400 15px/1.5 var(--display);letter-spacing:.34em;text-transform:uppercase;text-align:left}
+.pick{border-color:var(--gold)}
+/* swatches */
+.sw{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.sw i{display:block;height:84px;border:1px solid var(--smoke)}
+.sw code{font:400 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--stone)}
+/* type */
+.spec-kr{font:300 clamp(28px,4.4vw,44px)/1.3 var(--display-kr);letter-spacing:-.01em}
+.spec-en{font:300 clamp(32px,5vw,52px)/1.1 var(--display)}
+.spec-en em{font-style:italic;color:var(--gold-pale)}
+/* in use */
+.card{background:radial-gradient(120% 80% at 50% 30%,#2a241b 0%,var(--charcoal) 55%,var(--onyx) 100%);border:1px solid var(--smoke);padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card img{width:100%;aspect-ratio:4/5;object-fit:contain;filter:drop-shadow(0 28px 30px rgba(0,0,0,.65));margin-bottom:14px}
+.card h3{font-family:var(--display-kr);font-size:19px;font-weight:400}
+.card .en{font:italic 400 16px/1.3 var(--display);color:var(--stone)}
+.price{font-variant-numeric:tabular-nums;color:var(--gold);letter-spacing:.04em;margin-top:6px}
+.card.quiet{background:var(--mist);border-color:#d9d5cc;color:var(--graphite)}
+.card.quiet img{filter:drop-shadow(0 18px 22px rgba(0,0,0,.18))}
+.card.quiet .en,.card.quiet .price{color:#6f6a62}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:500 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;border:1px solid var(--gold);color:var(--onyx);background:var(--gold);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn:hover{background:var(--gold-pale);border-color:var(--gold-pale);color:var(--onyx)}
+.btn:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+/* lists and tables */
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tree li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:16px;border-bottom:1px solid var(--smoke);padding-bottom:8px}
+.tree code{font:400 13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--gold-pale)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--smoke);vertical-align:top}
+th{font:500 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+td:first-child{white-space:nowrap;color:var(--gold-pale);font-variant-numeric:tabular-nums}
+.ask li{padding-left:18px;position:relative;max-width:70ch}
+.ask li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--gold)}
+@media (max-width:720px){section{grid-template-columns:1fr}.tree li{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main>
+
+<header style="display:flex;flex-direction:column;gap:20px">
+  <span class="label">Brand proposal · 브랜드 제안</span>
+  <h1>Tina Flower</h1>
+  <p class="muted">A perfume house that happens to work in flowers. Black stone, champagne metal, one bloom lit at a time. Nothing below is built yet. Pick a wordmark, tell me what to change, and I start on pages.</p>
+</header>
+
+<section>
+  <span class="label">01 Wordmark</span>
+  <div class="body">
+    <div class="grid g3">
+      <div class="panel mark pick">
+        <div><div class="wm-a">Tina Flower</div><i></i><div class="wm-kr">티나 플라워</div></div>
+      </div>
+      <div class="panel mark">
+        <div class="wm-b">Tina <em>Flower</em></div>
+      </div>
+      <div class="panel mark">
+        <div class="wm-c"><span>T</span><b>Tina<br>Flower</b></div>
+      </div>
+    </div>
+    <div class="grid g3 note">
+      <p><span class="gold">A · Maison (recommended).</span> Light capitals, wide tracking, Korean name beneath a hairline. Reads like a perfume label and stays legible at 16px in the header.</p>
+      <p><span class="gold">B · Signature.</span> Italic and intimate, closer to a handwritten card. Warmer, less formal on the funeral page.</p>
+      <p><span class="gold">C · Monogram.</span> A ring and a T. Works as favicon, ribbon stamp and box seal. Can be added to A as the small mark.</p>
+    </div>
+    <p class="note">These are set in live type. Once you choose, I export the final logo as SVG outlines. Korean spelling 티나 플라워 <span class="guess">guess</span></p>
+  </div>
+</section>
+
+<section>
+  <span class="label">02 Palette</span>
+  <div class="body">
+    <div class="grid g4">
+      <div class="sw"><i style="background:var(--onyx)"></i><b>Onyx</b><code>#0C0B0A</code><span class="muted">Page background</span></div>
+      <div class="sw"><i style="background:var(--charcoal)"></i><b>Charcoal</b><code>#171513</code><span class="muted">Cards, panels</span></div>
+      <div class="sw"><i style="background:var(--smoke)"></i><b>Smoke</b><code>#2B2723</code><span class="muted">Hairlines, borders</span></div>
+      <div class="sw"><i style="background:var(--gold)"></i><b>Champagne</b><code>#C4AD82</code><span class="muted">Accent, buttons, prices</span></div>
+      <div class="sw"><i style="background:var(--gold-pale)"></i><b>Pale gold</b><code>#E4D6B6</code><span class="muted">Hover, highlights</span></div>
+      <div class="sw"><i style="background:var(--ivory)"></i><b>Ivory</b><code>#F1ECE3</code><span class="muted">Text on dark</span></div>
+      <div class="sw"><i style="background:var(--stone)"></i><b>Stone</b><code>#978F83</code><span class="muted">Secondary text</span></div>
+      <div class="sw"><i style="background:var(--mist)"></i><b>Mist</b><code>#ECE9E3</code><span class="muted">Funerals page ground</span></div>
+    </div>
+    <p class="note">The blacks are warm, biased toward the gold, so photographs of white and blush flowers do not turn blue against them. Gold is used for thin lines, one button per screen and prices. The funerals page swaps Onyx for Mist and drops gold to a hairline.</p>
+  </div>
+</section>
+
+<section>
+  <span class="label">03 Type</span>
+  <div class="body">
+    <div class="grid g3">
+      <div class="panel"><span class="label">Display · English</span><div class="spec-en">The quietest luxury, <em>in bloom.</em></div><span class="note">Cormorant Garamond, Light and Italic</span></div>
+      <div class="panel"><span class="label">Display · 한국어</span><div class="spec-kr">꽃으로 전하는 가장 조용한 호사</div><span class="note">Noto Serif KR, Light</span></div>
+      <div class="panel"><span class="label">Body · 본문</span>
+        <p>아침에 들여온 꽃만으로, 받는 분의 자리를 생각하며 한 점씩 짓습니다. 주문하신 날짜와 시간에 맞추어 직접 전해 드립니다.</p>
+        <p class="muted">Each piece is composed the morning it leaves the studio, and delivered by hand at the hour you choose.</p>
+        <span class="note">Pretendard, one family for Korean and English</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="label">04 In use</span>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><img src="img/orchid.webp" alt="Pink phalaenopsis orchids in a teal ceramic bowl"><h3>호접란 가든, 핑크</h3><span class="en">Phalaenopsis Garden, Pink</span><span class="price">₩ 280,000 <span class="guess">guess</span></span></div>
+      <div class="card"><img src="img/pedestal.webp" alt="Blush rose and hydrangea centerpiece on a brass pedestal with crystal drops"><h3>블러쉬 페데스탈</h3><span class="en">Blush Pedestal Centerpiece</span><span class="price">₩ 350,000 <span class="guess">guess</span></span></div>
+      <div class="card quiet"><img src="img/ceremony.webp" alt="White and blue ceremony arrangements in glass cylinders"><h3>화이트 세레모니</h3><span class="en">White Ceremony Set</span><span class="price">삼가 고인의 명복을 빕니다</span></div>
+    </div>
+    <div class="btns"><button class="btn" type="button">주문하기</button><button class="btn ghost" type="button">Wedding inquiry</button><span class="note">Your real photos on the proposed grounds. The third card is the funerals treatment.</span></div>
+  </div>
+</section>
+
+<section>
+  <span class="label">05 Sitemap</span>
+  <div class="body">
+    <ul class="tree">
+      <li><code>/</code><span>Home. Scroll-driven 3D hero, featured pieces, three occasion doors (Weddings, Celebrations, Funerals), studio note.</span></li>
+      <li><code>/shop</code><span>All products, filtered by category: bouquets, baskets, vases and arrangements, plants, wedding, celebration, funeral.</span></li>
+      <li><code>/shop/[slug]</code><span>Product detail. Gallery, size, wrapping, ribbon or card message, delivery date and time, price in KRW, add to cart.</span></li>
+      <li><code>/weddings</code><span>Portfolio gallery and inquiry form.</span></li>
+      <li><code>/events</code><span>Celebratory events: 개업, 승진, 취임 축하. Portfolio gallery and inquiry form.</span></li>
+      <li><code>/funerals</code><span>근조화환 and condolence arrangements. Mist palette, still images, no 3D or petals. Same-day ordering path kept short.</span></li>
+      <li><code>/about</code> <span>Studio story, craft, delivery area.</span></li>
+      <li><code>/contact</code><span>Phone, KakaoTalk, address, hours, map, form.</span></li>
+      <li><code>/cart → /checkout</code><span>Sender, recipient, address, message card, Toss Payments (test mode).</span></li>
+      <li><code>/order/complete · /order/fail</code><span>Confirmation page and email; failure page with retry.</span></li>
+      <li><code>/terms · /privacy · /refund</code><span>Not in your list, but Toss reviews these pages before approving a live merchant. Drafts marked for your lawyer or you to edit.</span></li>
+      <li><code>/en/…</code><span>English mirror of every route. Korean at the root is the default; header toggle switches in place.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <span class="label">06 Higgsfield assets</span>
+  <div class="body">
+    <p class="note">Your 14 uploads already have transparent backgrounds, so they become the shop cutouts directly. Generation starts with a three-item pilot so you can judge likeness and see the real credit cost before the batch. Workspace balance today: 707 credits.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Asset</th><th>From</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>Pilot still: pink orchid garden on black stone, single warm key light, gold rim</td><td>Photo 14</td><td>Likeness check</td></tr>
+        <tr><td>P2</td><td>Pilot still: blush pedestal on dark marble, candle bokeh</td><td>Photo 5</td><td>Likeness check</td></tr>
+        <tr><td>P3</td><td>Pilot loop, 6s: the P2 pedestal turning a slow quarter and back, petals drifting</td><td>P2</td><td>Hero, cost check</td></tr>
+        <tr><td>S1–S12</td><td>Styled stills of the remaining pieces on the same black stone set: white ceremony set, driftwood succulent garden, ZZ plant, sunflower basket, three more pedestals, sansevieria with bromeliad, condolence orchids</td><td>Photos 1–13</td><td>Product galleries</td></tr>
+        <tr><td>R1–R5</td><td>Ribbon clean-up: client names replaced with a blank or neutral ribbon</td><td>Photos 3, 9, 11, 12, 13</td><td>Needed before those five go public</td></tr>
+        <tr><td>V1</td><td>Hero loop, 8s, final version of P3 with a matched first and last frame</td><td>P3</td><td>Home hero, poster frame for mobile</td></tr>
+        <tr><td>V2–V5</td><td>Hover loops, 4s: orchid garden, pedestal, sunflower basket, driftwood garden. Slight push-in, light sweep, one petal or leaf moving</td><td>S stills</td><td>Shop cards</td></tr>
+        <tr><td>V6–V7</td><td>Ambient loops, 6s: candle-lit reception tables; studio bench at dusk</td><td>M stills</td><td>Weddings and About headers</td></tr>
+        <tr><td>M1–M6</td><td>Mood stills: studio bench with shears and gold ribbon, hands placing a rose, reception hall, opening-day entrance with arrangements, quiet memorial hall in white, delivery box with wax seal</td><td>Text only</td><td>Section backgrounds</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">25 stills and 7 loops in total. Falling petals and gold dust are drawn in WebGL instead of video, which is lighter and loops perfectly. Every output is compressed to WebP and MP4 plus WebM with a poster, and logged with its prompt in <code>assets/ASSETS.md</code>.</p>
+  </div>
+</section>
+
+<section>
+  <span class="label">07 I need from you</span>
+  <div class="body">
+    <ul class="ask">
+      <li><b>Higgsfield access.</b> The connector in this session can read your workspace but cannot generate. Add the full connector from higgsfield.ai/mcp and I can run the pilot.</li>
+      <li><b>Ribbons.</b> Photos 3, 9, 11, 12 and 13 show customers' company and personal names. I will not publish them as they are. Blank ribbon, or a neutral message?</li>
+      <li><b>Standing wreaths.</b> None of the photos shows a three-tier 근조화환 or 축하화환. Send photos if you sell them; I will not invent products.</li>
+      <li><b>Portfolio.</b> Weddings and Events galleries should show your real past work. AI mood images will only be used as backgrounds, never presented as jobs you did.</li>
+      <li><b>Business details.</b> Toss Payments live mode needs a Korean 사업자등록번호 and 통신판매업 신고. Address, phone, hours, delivery area and all prices will be marked as guesses until you supply them.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

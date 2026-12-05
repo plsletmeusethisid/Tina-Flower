@@ -4,5 +4,8 @@ out/
 .env*
 !.env.example
 *.tsbuildinfo
+next-env.d.ts
 .DS_Store
 .vercel/
+# Originals include customers' names on ribbons. This repo is public: only cleaned copies go in public/.
+source-photos/
