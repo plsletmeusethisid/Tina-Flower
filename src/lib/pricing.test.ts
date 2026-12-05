@@ -15,6 +15,7 @@ test('earliestDelivery is tomorrow, across month and year ends', () => {
   assert.equal(earliestDelivery(new Date(2026, 11, 31, 10)), '2027-01-01');
 });
 
-test('formatPrice shows whole won', () => {
-  assert.equal(formatPrice(280000, 'ko', 'KRW'), '₩280,000');
+test('formatPrice shows whole dollars as $ in both languages', () => {
+  assert.equal(formatPrice(1250, 'ko', 'USD'), '$1,250');
+  assert.equal(formatPrice(1250, 'en', 'USD'), '$1,250');
 });

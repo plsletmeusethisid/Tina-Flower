@@ -5,7 +5,7 @@ export const site = {
   nameKo: '티나 플라워',
   /** Shows a thin "placeholders" bar on every page. Set to false once the GUESS values are real. */
   showPlaceholderNotice: true,
-  currency: 'KRW', // GUESS: the business is US-registered, so this may need to be USD
+  currency: 'USD',
   phone: '000-0000-0000', // GUESS
   email: 'hello@example.com', // GUESS
   address: { ko: '주소 미정', en: 'Address to be confirmed' }, // GUESS
